@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Physio — Sports &amp; spine physiotherapy in Leeds</title>
+<meta name="description" content="60-minute assessment with a chartered physiotherapist. Diagnosis, treatment and a written plan for £65. No GP referral needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1EA; --paper-2:#ECE6DB; --ink:#17201D; --ink-2:#4A5550; --line:#D9D1C3;
+  --green:#1E4A3D; --green-2:#2D6A57; --coral:#DD6B4D; --white:#FFFDF9;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter Tight',system-ui,sans-serif;
+  --r:18px; --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4vw,48px)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2)}
+.lead{font-size:19px;color:var(--ink-2);max-width:38ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 6px 18px -6px rgba(221,107,77,.6)}
+.btn-primary:hover{transform:translateY(-2px);background:#cf5c3f}
+.btn-ghost{color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(245,241,234,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;font-weight:600;text-decoration:none}
+.logo-mark{width:30px;height:30px}
+.nav-links{display:flex;gap:28px;list-style:none;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:18px}
+.phone{font-size:15px;font-weight:600;text-decoration:none}
+.nav .btn{padding:11px 18px;font-size:15px}
+
+/* hero */
+.hero{padding:64px 0 88px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero .lead{margin-bottom:32px}
+.price-inline{font-weight:600;color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--ink-2)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:16px;height:16px;color:var(--green-2)}
+.slot{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3BA776;box-shadow:0 0 0 4px rgba(59,167,118,.18);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(59,167,118,0)}}
+
+.visual{position:relative;aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#24564A,#163A30);overflow:hidden}
+.sphere{position:absolute;border-radius:50%}
+.s1{width:62%;aspect-ratio:1;right:-12%;top:-8%;background:radial-gradient(circle at 32% 30%,#F0A48C,#DD6B4D 45%,#9C3F28 100%);animation:float 9s ease-in-out infinite}
+.s2{width:34%;aspect-ratio:1;left:8%;bottom:30%;background:radial-gradient(circle at 30% 28%,#F7EFE3,#D6CBB8 55%,#9D917C);animation:float 11s ease-in-out infinite reverse}
+.s3{width:16%;aspect-ratio:1;right:22%;bottom:42%;background:radial-gradient(circle at 30% 28%,#7FC2A6,#2D6A57 60%,#173E33)}
+@keyframes float{50%{transform:translateY(-14px)}}
+.spine{position:absolute;left:50%;top:5%;height:52%;transform:translateX(-50%);opacity:.9}
+.plan-card{position:absolute;left:6%;right:6%;bottom:6%;background:var(--white);border-radius:20px;padding:20px 22px;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.plan-card h3{font-size:19px;margin-bottom:12px}
+.plan-card ol{list-style:none;display:grid;gap:10px;font-size:15px}
+.plan-card li{display:flex;gap:12px;align-items:flex-start}
+.plan-card .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--paper-2);font-size:12px;font-weight:600;display:grid;place-items:center}
+.plan-card li.done .n{background:var(--green);color:#fff}
+.plan-card small{display:block;color:var(--ink-2);font-size:13px}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head p{max-width:42ch;color:var(--ink-2)}
+
+/* problems */
+.problems{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.problem{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
+.problem:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(23,32,29,.35)}
+.problem .ic{width:48px;height:48px;border-radius:14px;background:var(--paper-2);display:grid;place-items:center;color:var(--green)}
+.problem .ic svg{width:24px;height:24px}
+.problem h3{font-size:24px}
+.problem ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.problem li{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--paper)}
+.problem p{color:var(--ink-2);font-size:16px}
+
+/* steps */
+.steps-sec{background:var(--green);color:var(--paper)}
+.steps-sec .eyebrow{color:#9FD3BD}
+.steps-sec .sec-head p{color:#C9D9D1}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border-top:1px solid rgba(245,241,234,.25);padding-top:24px}
+.step .num{font-family:var(--serif);font-size:56px;line-height:1;color:#F0A48C;margin-bottom:18px}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{color:#C9D9D1;font-size:16px}
+.step .meta{display:inline-block;margin-top:14px;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(245,241,234,.1)}
+
+/* prices */
+.prices{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.price-table{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row h3{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0}
+.row p{font-size:14px;color:var(--ink-2)}
+.row .dur{font-size:14px;color:var(--ink-2)}
+.row .amt{font-family:var(--serif);font-size:28px}
+.row.feat{background:#FBF4EC}
+.tag{font-family:var(--sans);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--coral);margin-left:8px}
+.aside{background:var(--paper-2);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:18px}
+.aside h3{font-size:24px}
+.aside ul{list-style:none;display:grid;gap:12px;font-size:15px}
+.aside li{display:flex;gap:10px}
+.aside li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--green-2)}
+.insurers{display:flex;gap:8px;flex-wrap:wrap}
+.insurers span{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.person{display:flex;gap:22px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.avatar{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:30px;color:#fff}
+.person h3{font-size:22px}
+.person .role{font-size:14px;color:var(--green-2);font-weight:600;margin:2px 0 10px}
+.person p{font-size:15px;color:var(--ink-2)}
+
+/* quote */
+.quote{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start;max-width:920px;margin:0 auto}
+.quote .mark{font-family:var(--serif);font-size:120px;line-height:.8;color:var(--coral)}
+.quote blockquote{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.3}
+.quote cite{display:block;margin-top:22px;font-style:normal;font-size:15px;color:var(--ink-2)}
+.quote cite b{color:var(--ink)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .25s}
+details[open] summary .pm{transform:rotate(45deg);border-color:var(--ink)}
+details p{margin-top:12px;color:var(--ink-2);max-width:60ch}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.map{border-radius:var(--r);min-height:320px;background:
+  linear-gradient(90deg,transparent 48%,#fff 48%,#fff 52%,transparent 52%) 0 0/120px 120px,
+  linear-gradient(0deg,transparent 48%,#fff 48%,#fff 52%,transparent 52%) 0 0/120px 120px,#E4DDCF;position:relative}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);width:44px;color:var(--coral);filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.visit-info{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:grid;gap:22px}
+.visit-info h3{font-size:26px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font-size:15px}
+.hours dt{color:var(--ink-2)}
+
+/* final cta */
+.final{background:var(--ink);color:var(--paper);border-radius:28px;padding:64px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.final h2{max-width:16ch}
+.final p{color:#B9C2BE;margin-top:12px}
+footer{padding:40px 0 110px;font-size:14px;color:var(--ink-2)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+
+/* mobile sticky cta */
+.sticky{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .s1,.s2,.dot{animation:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:980px){
+  .hero-grid,.prices,.faq-grid,.visit{grid-template-columns:1fr}
+  .visual{aspect-ratio:5/4;max-height:460px}
+  .problems,.steps{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:72px 0}
+  .hero{padding:36px 0 64px}
+  .phone{display:none}
+  .nav .btn{display:none}
+  .visual{aspect-ratio:4/5}
+  .row{grid-template-columns:1fr auto;padding:18px 20px}
+  .row .dur{grid-column:1;grid-row:2;margin-top:-14px}
+  .row .amt{grid-row:1/3;grid-column:2;font-size:24px}
+  .person{flex-direction:column}
+  .quote{grid-template-columns:1fr;gap:0}
+  .quote .mark{font-size:80px}
+  .final{padding:40px 28px}
+  .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px;box-shadow:0 12px 30px -10px rgba(0,0,0,.3)}
+  .sticky .btn{flex:1;justify-content:center;padding:13px}
+  .sticky .call{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2)}
+  .sticky .call svg{width:20px;height:20px}
+}
+/* ===== motion ===== */
+.js .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}
+.js .w>span{display:inline-block;transform:translateY(108%) rotate(4deg);transform-origin:0 100%;transition:transform 1s cubic-bezier(.2,.75,.15,1)}
+.js .split-in .w>span{transform:none}
+.hero h1 em{position:relative;display:inline-block}
+.hero h1 em .ul{position:absolute;left:0;right:0;bottom:-.06em;width:100%;height:.28em;overflow:visible}
+.hero h1 em .ul path{stroke:var(--coral);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) 1.15s}
+.js .split-in em .ul path{stroke-dashoffset:0}
+.js .hero .fade{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.15,1)}
+.js .hero.ready .fade{opacity:1;transform:none}
+.js .visual{clip-path:inset(100% 0 0 0 round 28px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) .15s}
+.js .hero.ready .visual{clip-path:inset(0 0 0 0 round 28px)}
+.js .plan-card{opacity:0;transform:translateY(40px);transition:opacity .8s ease 1s,transform 1s cubic-bezier(.2,.75,.15,1) 1s}
+.js .hero.ready .plan-card{opacity:1;transform:none}
+.sphere,.spine{will-change:transform}
+.vert-pain{fill:#F0A48C;transition:fill .4s}
+.glow{animation:glow 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glow{50%{opacity:.35;transform:scale(1.6)}}
+.plan-card li .n{transition:background .4s,color .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.plan-card li.done .n{transform:scale(1)}
+.plan-card li.pop .n{transform:scale(1.25)}
+.progress-note{display:block;height:0;overflow:hidden;font-size:12px;font-weight:600;color:var(--green-2);transition:height .4s}
+.plan-card.healed .progress-note{height:18px;margin-top:10px}
+
+/* cards */
+.problems{perspective:1200px}
+.js .problem.rv{opacity:0;transform:translateY(60px) rotateX(14deg) scale(.96);transform-origin:50% 100%;transition:opacity .8s ease,transform 1.1s cubic-bezier(.2,.75,.15,1)}
+.js .problem.rv.in{opacity:1;transform:none}
+.problem{position:relative;transform-style:preserve-3d;overflow:hidden}
+.problem::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(221,107,77,.10),transparent 45%)}
+.problem:hover::after{opacity:1}
+.problem.tilting{transition:transform .12s linear,box-shadow .25s;transition-delay:0s!important}
+.js .problem .ic svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1) .5s}
+.js .problem.in .ic svg *{stroke-dashoffset:0}
+.js .problem li{opacity:0;transform:translateY(8px) scale(.9);transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.js .problem.in li{opacity:1;transform:none}
+.problem .ic{transition:background .3s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.problem:hover .ic{background:var(--coral);color:#fff;transform:rotate(-6deg) scale(1.06)}
+
+/* steps track */
+.steps{position:relative}
+.track{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(245,241,234,.2)}
+.track i{position:absolute;inset:0;background:#F0A48C;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.js .steps .step{border-top-color:transparent}
+.step .num{transition:color .5s,transform .6s cubic-bezier(.3,1.5,.5,1);color:rgba(240,164,140,.35)}
+.step.lit .num{color:#F0A48C;transform:translateY(-4px)}
+
+header{transition:border-color .2s,background .3s}
+header .nav{transition:height .35s}
+header.scrolled .nav{height:60px}
+
+@media (max-width:980px){.track{display:none}.js .steps .step{border-top-color:rgba(245,241,234,.25)}.step .num{color:#F0A48C}}
+@media (prefers-reduced-motion:reduce){
+  .js .w>span,.js .hero .fade,.js .plan-card,.js .problem.rv,.js .problem li,.js .problem .ic svg *{transform:none!important;opacity:1!important;transition:none!important;stroke-dashoffset:0!important}
+  .js .visual{clip-path:none;transition:none}
+  .js .hero h1 em .ul path{stroke-dashoffset:0;transition:none}
+  .glow{animation:none}
+}
+</style>
+
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1E4A3D"/><path d="M16 6v20M11 10h10M10 15h12M11 20h10" stroke="#F5F1EA" stroke-width="2" stroke-linecap="round"/></svg>
+      Halden Physio
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problems">Treatments</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#team">Physios</a></li>
+      <li><a href="#visit">Find us</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="phone" href="tel:+441130000000">0113 000 0000</a>
+      <a href="#book" class="btn btn-primary">Book an assessment</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow fade">Sports &amp; spine physiotherapy · Leeds LS6</span>
+      <h1>Back pain or a running injury? Leave your first visit with <em>a clear plan.</em></h1>
+      <p class="lead fade">A 60-minute assessment with a chartered physio: diagnosis, hands-on treatment and a written plan. <span class="price-inline">£65.</span> No GP referral needed.</p>
+      <div class="cta-row fade">
+        <a href="#book" class="btn btn-primary">Book an assessment <svg><use href="#i-arrow"/></svg></a>
+        <a href="#prices" class="btn btn-ghost">See all prices</a>
+      </div>
+      <div class="trust fade">
+        <span class="slot"><i class="dot"></i>Next free slot: tomorrow, 8:30</span>
+        <span><svg><use href="#i-check"/></svg>HCPC-registered physios</span>
+        <span><svg><use href="#i-check"/></svg>Bupa, AXA, Vitality accepted</span>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="true">
+      <div class="sphere s1"></div>
+      <div class="sphere s2"></div>
+      <div class="sphere s3"></div>
+      <svg class="spine" viewBox="0 0 60 260" fill="none">
+        <g fill="#F5F1EA" opacity=".85">
+          <rect x="18" y="0" width="24" height="16" rx="7"/><rect x="16" y="22" width="28" height="17" rx="7"/>
+          <rect x="15" y="45" width="30" height="18" rx="8"/><rect x="14" y="69" width="32" height="19" rx="8"/>
+          <rect x="13" y="94" width="34" height="20" rx="8"/><rect x="12" y="120" width="36" height="21" rx="9"/>
+          <rect x="12" y="147" width="36" height="22" rx="9"/><rect class="glow" x="13" y="175" width="34" height="22" rx="9" fill="#F0A48C" opacity=".6"/><rect class="vert-pain" x="13" y="175" width="34" height="22" rx="9"/>
+          <rect x="15" y="203" width="30" height="21" rx="9"/><path d="M18 230h24l-6 28h-12z"/>
+        </g>
+      </svg>
+      <div class="plan-card">
+        <h3>Your first visit</h3>
+        <ol>
+          <li class="done"><span class="n">✓</span><div>Assessment &amp; diagnosis<small>We find the cause, not just the sore spot</small></div></li>
+          <li class="done"><span class="n">✓</span><div>Hands-on treatment<small>Most people feel a difference the same day</small></div></li>
+          <li><span class="n">3</span><div>Written home plan<small>3–4 exercises, sent to your phone</small></div></li>
+        </ol>
+        <span class="progress-note">↓ Typical pain score 7/10 → 2/10 by week 4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problems">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">What we treat</span><h2>Start with what hurts.</h2></div>
+      <p>Most people come to us with one of three stories. Pick yours to see what we usually find and fix.</p>
+    </div>
+    <div class="problems">
+      <article class="problem rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M4 21l4-6 3 2 2-5 4 3h3M9 9l3-2 3 2-2 4"/></svg></div>
+        <h3>“I run, and something keeps flaring up.”</h3>
+        <p>We look at how you load the injury, not just where it hurts, and build back to your distance in stages.</p>
+        <ul><li>Runner’s knee</li><li>Achilles</li><li>Shin splints</li><li>Hamstring</li></ul>
+      </article>
+      <article class="problem rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="10" rx="1.5"/><path d="M7 18h6M10 14v4M20 8v12M17 20h6"/></svg></div>
+        <h3>“I sit all day and my back or neck aches.”</h3>
+        <p>Desk pain is common and very treatable. You get relief now and a 10-minute routine that keeps it away.</p>
+        <ul><li>Lower back</li><li>Neck &amp; shoulders</li><li>Sciatica</li><li>Headaches</li></ul>
+      </article>
+      <article class="problem rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/><path d="M8.5 12h2l1-2 2 4 1-2h1"/></svg></div>
+        <h3>“I’m recovering from surgery or an injury.”</h3>
+        <p>We work with your surgeon’s protocol and track your progress, so you know when it’s safe to do more.</p>
+        <ul><li>ACL &amp; knee</li><li>Hip replacement</li><li>Shoulder</li><li>Ankle sprain</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">How it works</span><h2>No guesswork. Three steps.</h2></div>
+      <p>Most problems settle in 3 to 5 sessions. We tell you on day one how many we expect you’ll need.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">01</div><h3>Assess</h3><p>We test movement, strength and load to find what’s actually driving the pain.</p><span class="meta">60 min · £65</span></div>
+      <div class="step rv"><div class="num">02</div><h3>Treat</h3><p>Hands-on work, shockwave or acupuncture where it helps. Never treatment for its own sake.</p><span class="meta">45 min · £50</span></div>
+      <div class="step rv"><div class="num">03</div><h3>Get you independent</h3><p>A short home plan in our app, so you’re not dependent on us to stay pain-free.</p><span class="meta">Included</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Prices</span><h2>Clear prices, no packages you don’t need.</h2></div>
+      <p>Pay per session. Packages are there only if you want to save on a longer recovery.</p>
+    </div>
+    <div class="prices">
+      <div class="price-table rv">
+        <div class="row feat"><div><h3>First assessment <span class="tag">Start here</span></h3><p>Diagnosis, treatment and written plan</p></div><span class="dur">60 min</span><span class="amt">£65</span></div>
+        <div class="row"><div><h3>Follow-up session</h3><p>Treatment and progressing your plan</p></div><span class="dur">45 min</span><span class="amt">£50</span></div>
+        <div class="row"><div><h3>Sports massage</h3><p>Recovery or pre-race</p></div><span class="dur">45 min</span><span class="amt">£45</span></div>
+        <div class="row"><div><h3>Recovery pack</h3><p>4 follow-ups, use within 3 months</p></div><span class="dur">4 × 45 min</span><span class="amt">£180</span></div>
+      </div>
+      <aside class="aside rv">
+        <h3>Using insurance?</h3>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>We bill your insurer directly. Bring your authorisation code.</li>
+          <li><svg><use href="#i-check"/></svg>Free cancellation up to 24 hours before.</li>
+          <li><svg><use href="#i-check"/></svg>Card, Apple Pay or Google Pay at the clinic.</li>
+        </ul>
+        <div class="insurers"><span>Bupa</span><span>AXA Health</span><span>Vitality</span><span>Aviva</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Your physios</span><h2>You see the same person every time.</h2></div>
+    </div>
+    <div class="team">
+      <div class="person rv"><div class="avatar" style="background:#2D6A57">EM</div><div><h3>Ella Marsh</h3><div class="role">Clinical lead · Running injuries</div><p>12 years in sports physio. Has worked with club runners and ultra athletes. Runs 3 marathons a year herself.</p></div></div>
+      <div class="person rv"><div class="avatar" style="background:#DD6B4D">TO</div><div><h3>Tom Okafor</h3><div class="role">Spine &amp; post-surgical rehab</div><p>Former NHS orthopaedic physio. Focuses on back pain and recovery after knee and hip surgery.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <figure class="quote rv">
+      <div class="mark">“</div>
+      <div>
+        <blockquote>Two years of on-and-off knee pain. Ella found the cause in the first session, and six weeks later I ran my first half marathon without it.</blockquote>
+        <cite><b>Hannah, 34</b> · runner’s knee · 5 sessions</cite>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="rv"><span class="eyebrow">Before you book</span><h2>Questions people ask first.</h2></div>
+    <div class="rv">
+      <details open><summary>Do I need a referral from my GP?<span class="pm">+</span></summary><p>No. You can book directly. Some insurers ask for a GP referral, so check your policy if you’re claiming.</p></details>
+      <details><summary>What should I wear?<span class="pm">+</span></summary><p>Something you can move in. Shorts for knee or leg problems, a vest top for shoulders and neck.</p></details>
+      <details><summary>How many sessions will I need?<span class="pm">+</span></summary><p>Most people need 3–5. We give you an honest estimate at the end of your first assessment.</p></details>
+      <details><summary>Is there parking?<span class="pm">+</span></summary><p>Yes, 6 free spaces behind the clinic, and the 1 and 6 buses stop outside.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:0">
+  <div class="wrap visit">
+    <div class="map rv" role="img" aria-label="Map showing the clinic location">
+      <svg class="pin" viewBox="0 0 24 32" fill="currentColor"><path d="M12 0a12 12 0 0112 12c0 9-12 20-12 20S0 21 0 12A12 12 0 0112 0z"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg>
+    </div>
+    <div class="visit-info rv">
+      <div><span class="eyebrow">Find us</span><h3>14 Otley Road, Leeds LS6 2AA</h3></div>
+      <dl class="hours">
+        <dt>Mon – Thu</dt><dd>7:30 – 20:00</dd>
+        <dt>Friday</dt><dd>7:30 – 17:00</dd>
+        <dt>Saturday</dt><dd>8:00 – 13:00</dd>
+      </dl>
+      <div class="cta-row" style="margin:0"><a href="#book" class="btn btn-primary">Book an assessment</a><a href="tel:+441130000000" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>Call us</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <div><h2>Book your assessment. Know what’s wrong by the end of it.</h2><p>60 minutes · £65 · next slot tomorrow at 8:30</p></div>
+      <a href="#book" class="btn btn-primary">Choose a time <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Halden Physio · Concept design, fictional clinic</span>
+    <span>Privacy · Cancellation policy</span>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a href="tel:+441130000000" class="call" aria-label="Call the clinic"><svg><use href="#i-phone"/></svg></a>
+  <a href="#book" class="btn btn-primary">Book · £65</a>
+</div>
+
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  var q=new URLSearchParams(location.search), freeze=q.get('freeze');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches || freeze!==null;
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+  // split headings into masked words
+  function split(el){
+    var n=0; el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+    (function walk(node){
+      [].slice.call(node.childNodes).forEach(function(c){
+        if(c.nodeType===3){
+          var f=document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(t){
+            if(!t) return;
+            if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
+            var w=document.createElement('span');w.className='w';
+            var i=document.createElement('span');i.textContent=t;i.style.transitionDelay=(n++*70)+'ms';
+            w.appendChild(i);f.appendChild(w);
+          });
+          node.replaceChild(f,c);
+        } else if(c.nodeType===1 && !c.classList.contains('ul')) walk(c);
+      });
+    })(el);
+  }
+  var h1=$('.hero h1'), em=$('em',h1);
+  split(h1);
+  em.insertAdjacentHTML('beforeend','<svg class="ul" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 50 2, 120 2, 198 7"/></svg>');
+  $$('.sec-head h2').forEach(split);
+
+  // hero intro
+  var hero=$('.hero');
+  $$('.hero .fade').forEach(function(e,i){e.style.transitionDelay=(.55+i*.12)+'s'});
+  function intro(){hero.classList.add('ready');h1.classList.add('split-in')}
+  if(reduce){intro()} else {(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){requestAnimationFrame(intro)})}
+
+  // icons draw
+  $$('.problem .ic svg *').forEach(function(e){e.setAttribute('pathLength',1)});
+  $$('.problem').forEach(function(c){$$('li',c).forEach(function(l,i){l.style.transitionDelay=(.7+i*.07)+'s'})});
+
+  // steps track
+  var steps=$('.steps'); steps.insertAdjacentHTML('afterbegin','<div class="track" aria-hidden="true"><i></i></div>');
+  var fill=$('.track i',steps), stepEls=$$('.step',steps);
+
+  // reveal on view
+  var els=$$('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});$$('.sec-head').forEach(function(h){$$('h2',h).forEach(function(x){x.classList.add('split-in')})})}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var h=$('h2',e.target);if(h&&e.target.classList.contains('sec-head'))h.classList.add('split-in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+    els.forEach(function(e,i){if(!e.classList.contains('problem'))e.style.transitionDelay=(i%3)*80+'ms';io.observe(e)});
+    $$('.problem').forEach(function(e,i){e.style.transitionDelay=(i*140)+'ms'});
+  }
+
+  // scroll-linked
+  var head=$('header'), s1=$('.s1'), s2=$('.s2'), s3=$('.s3'), spine=$('.spine'), card=$('.plan-card'), pain=$('.vert-pain'), glow=$('.glow');
+  var li3=$$('.plan-card li')[2], heroText=$('.hero-grid > div');
+  var clamp=function(v){return v<0?0:v>1?1:v};
+  function mix(a,b,t){return Math.round(a+(b-a)*t)}
+  function frame(){
+    var y=scrollY;
+    head.classList.toggle('scrolled',y>8);
+    var p=freeze!==null?parseFloat(freeze):clamp(y/(hero.offsetHeight*.7));
+    if(innerWidth>640){
+      s1.style.translate='0 '+(-p*140)+'px';s1.style.rotate=(p*40)+'deg';
+      s2.style.translate='0 '+(p*90)+'px';
+      s3.style.translate=(-p*30)+'px '+(-p*220)+'px';s3.style.scale=String(1+p*.4);
+      spine.style.translate='0 '+(-p*40)+'px';
+      card.style.translate='0 '+(-p*36)+'px';
+      heroText.style.translate='0 '+(p*50)+'px';
+    }
+    // pain fades from coral to cream as you scroll: the story of the page
+    var t=clamp((p-.15)/.6);
+    pain.style.fill='rgb('+mix(240,245,t)+','+mix(164,241,t)+','+mix(140,234,t)+')';
+    glow.style.display=t>.6?'none':'';
+    var healed=p>.45;
+    if(healed!==li3.classList.contains('done')){
+      li3.classList.toggle('done',healed);li3.querySelector('.n').textContent=healed?'✓':'3';
+      card.classList.toggle('healed',healed);
+      li3.classList.add('pop');setTimeout(function(){li3.classList.remove('pop')},350);
+    }
+    // steps progress
+    var r=steps.getBoundingClientRect(), sp=freeze!==null?1:clamp((innerHeight*.85-r.top)/(innerHeight*.6));
+    fill.style.setProperty('--p',sp);
+    stepEls.forEach(function(e,i){e.classList.toggle('lit',sp>i/3+.08)});
+    ticking=false;
+  }
+  var ticking=false;
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+  addEventListener('resize',frame);
+  frame();
+
+  // card tilt (pointer devices only)
+  if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    $$('.problem').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+        c.classList.add('tilting');c.style.transitionDelay='0s';
+        c.style.transform='translateY(-6px) rotateX('+((.5-y)*8)+'deg) rotateY('+((x-.5)*10)+'deg)';
+        c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+      });
+      c.addEventListener('pointerleave',function(){c.classList.remove('tilting');c.style.transform=''});
+    });
+  }
+})();
+</script>
+</body>
+</html>

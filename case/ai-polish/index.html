@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI draft → polished page · Case study · Lech Wyżewski</title>
+<meta name="description" content="Before/after: a generic AI-generated landing page turned into a clear, custom page that converts. UX logic, design system, responsive build and QA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F1EA;--ink:#17201D;--ink2:#4A5550;--line:#D9D1C3;--card:#FFFDF9;--coral:#DD6B4D;--green:#1E4A3D;--violet:#764ba2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.1}
+.top{padding:56px 0 32px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+h1{font-size:clamp(34px,4.6vw,56px);margin:12px 0 16px}
+.top p{color:var(--ink2);max-width:58ch;font-size:18px}
+.meta{display:grid;gap:10px;font-size:14px;color:var(--ink2);border-left:1px solid var(--line);padding-left:24px}
+.meta b{color:var(--ink);font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:rgba(245,241,234,.92);backdrop-filter:blur(8px);padding:14px 0;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#E8E1D5;border-radius:999px;padding:4px}
+.seg button{border:0;background:none;font:inherit;font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.seg button.b[aria-pressed=true]{color:var(--violet)}
+.seg button.a[aria-pressed=true]{color:var(--green)}
+.open{font-size:14px;color:var(--ink2)}
+.stage{padding:28px 0 64px}
+.frame{margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(23,32,29,.4);transition:max-width .35s ease}
+.frame .chrome{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:#FBF8F3}
+.frame .chrome i{width:10px;height:10px;border-radius:50%;background:#E0D8CA}
+.frame .chrome span{margin-left:12px;font-size:12px;color:var(--ink2)}
+iframe{display:block;width:100%;height:760px;border:0;background:#fff}
+.frame.mobile{max-width:400px}
+.frame.mobile iframe{height:780px}
+.fixes{padding:24px 0 96px}
+.fixes h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:32px}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fix{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.fix .n{grid-row:1/4;font-family:'Fraunces',serif;font-size:30px;color:var(--coral);line-height:1}
+.fix h3{font-size:17px}
+.fix .was{font-size:14px;color:#8B6FA8}
+.fix .now{font-size:15px;color:var(--ink2)}
+.fix .was::before{content:"Before: ";font-weight:600}
+.fix .now::before{content:"After: ";font-weight:600;color:var(--green)}
+.process{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.process div{border-top:2px solid var(--ink);padding-top:14px;font-size:15px;color:var(--ink2)}
+.process b{display:block;color:var(--ink);margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+@media(max-width:860px){.top{grid-template-columns:1fr}.meta{border-left:0;padding-left:0}.list,.process{grid-template-columns:1fr}iframe{height:640px}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <div>
+    <span class="eyebrow">Case study · AI draft polish</span>
+    <h1>From a generic AI draft to a page people can act on.</h1>
+    <p>Brief: a sports physio clinic wants more first-visit bookings. The AI draft looked like every other template and hid what patients actually need to decide: price, availability and whether they need a referral. I rebuilt the UX logic, gave it a design system and shipped responsive HTML with Claude Code.</p>
+  </div>
+  <div class="meta">
+    <div><b>Client</b> Halden Physio (fictional, concept)</div>
+    <div><b>Goal</b> Book a first assessment</div>
+    <div><b>Tools</b> Claude Code, Figma, HTML/CSS</div>
+    <div><b>Checked on</b> desktop · tablet · mobile</div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Version">
+      <button class="b" aria-pressed="false" data-v="before">AI draft</button>
+      <button class="a" aria-pressed="true" data-v="after">Polished</button>
+    </div>
+    <div class="seg" role="group" aria-label="Device">
+      <button aria-pressed="true" data-d="desktop">Desktop</button>
+      <button aria-pressed="false" data-d="mobile">Mobile</button>
+    </div>
+    <a class="open" id="open" href="after/" target="_blank" rel="noopener">Open full page ↗</a>
+  </div>
+</div>
+
+<div class="wrap stage">
+  <div class="frame" id="frame">
+    <div class="chrome"><i></i><i></i><i></i><span id="url">haldenphysio.co.uk · polished</span></div>
+    <iframe id="view" src="after/" title="Page preview" loading="lazy"></iframe>
+  </div>
+</div>
+
+<section class="wrap fixes">
+  <h2>What I changed, and why.</h2>
+  <div class="list">
+    <div class="fix"><span class="n">1</span><h3>Headline that names the visitor’s problem</h3><p class="was">“Welcome to Halden Physio. Your journey to wellness starts here.”</p><p class="now">“Back pain or a running injury? Leave your first visit with a clear plan.”</p></div>
+    <div class="fix"><span class="n">2</span><h3>One primary action, said plainly</h3><p class="was">“Get Started” ×3 and “Learn More”. Unclear what happens on click.</p><p class="now">“Book an assessment” everywhere, plus a sticky mobile bar with price and a call button.</p></div>
+    <div class="fix"><span class="n">3</span><h3>Decision info above the fold</h3><p class="was">No price, no availability, no referral info anywhere on the page.</p><p class="now">£65 · 60 min · no GP referral · next free slot tomorrow, all in the hero.</p></div>
+    <div class="fix"><span class="n">4</span><h3>Services grouped by the patient’s story</h3><p class="was">6 equal cards with emoji and one-line filler (“Get back to doing what you love”).</p><p class="now">3 situations people recognise (runner, desk worker, post-surgery) with the conditions treated.</p></div>
+    <div class="fix"><span class="n">5</span><h3>Trust you can check, not vanity stats</h3><p class="was">“5000+ happy clients, 98% satisfaction, 24/7 support” and “Amazing service! – John D.”</p><p class="now">HCPC registration, named physios with specialisms, insurers, one specific outcome-based review.</p></div>
+    <div class="fix"><span class="n">6</span><h3>Objections answered before booking</h3><p class="was">Nothing about what to expect, cancellation or parking.</p><p class="now">3-step “how it works”, transparent price table, insurance box and a short FAQ.</p></div>
+    <div class="fix"><span class="n">7</span><h3>A design system instead of a template look</h3><p class="was">Purple gradient, centred everything, Inter at default weights, drop shadows on every card.</p><p class="now">Warm paper palette, Fraunces + Inter Tight, left-aligned rhythm, one accent colour for actions only.</p></div>
+    <div class="fix"><span class="n">8</span><h3>Motion that tells the story</h3><p class="was">Emoji icons, static page.</p><p class="now">Headline that rises word by word, scroll parallax where the “painful” vertebra calms down and the plan ticks off, 3D-tilt cards with drawn icons. All off with reduced motion.</p></div>
+  </div>
+  <div class="process">
+    <div><b>1 · Audit</b>Read the brief, list the decisions a visitor must make, mark where the draft fails them.</div>
+    <div><b>2 · Structure</b>Re-order sections around those decisions. Wireframe and design map in Figma.</div>
+    <div><b>3 · Build with AI</b>Claude Code builds the page against the design system, then I refine by hand.</div>
+    <div><b>4 · QA</b>Check breakpoints, contrast, keyboard focus, reduced motion and load weight before handover.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Lech Wyżewski · AI-built websites, WordPress &amp; motion</span>
+    <span><a href="https://lechwyzewski.github.io/cv/en/">Portfolio</a> · <a href="https://showin.pl/en/">showin.pl</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var v='after',d='desktop',f=document.getElementById('frame'),ifr=document.getElementById('view'),url=document.getElementById('url'),open=document.getElementById('open');
+  function set(){
+    ifr.src=v+'/';open.href=v+'/';
+    url.textContent='haldenphysio.co.uk · '+(v==='after'?'polished':'AI draft');
+    f.classList.toggle('mobile',d==='mobile');
+  }
+  document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){v=b.dataset.v;document.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});set()}});
+  document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){d=b.dataset.d;document.querySelectorAll('[data-d]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});set()}});
+})();
+</script>
+</body>
+</html>
